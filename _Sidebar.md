@@ -1,0 +1,14 @@
+- [Home](Home)
+- [Installation](Installation)
+- **Customizing**
+  - [Configuration](Configuration)
+  - [Hotkeys](Hotkeys)
+  - [Layouts](Layouts)
+  - [Focus Indicator](FocusIndicator)
+- **API**
+  - [mwm.Do](Miguru.Do)
+  - [mwm.Set](Miguru.Set)
+  - [mwm.Get](Miguru.Get)
+  - [mwm.VD](VirtualDesktop-API)
+- [Troubleshooting](Troubleshooting)
+- [Credits](Credits)
