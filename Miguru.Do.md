@@ -90,3 +90,35 @@ If `hwnd` is not specified, it defaults to `WinExist("A")`.
 ```ahk
 mwm.Do("float-window", { value: "toggle" })
 ```
+
+### Center window
+
+Floats and centers a specific window.
+
+If `hwnd` is not specified, it defaults to `WinExist("A")`.
+
+```ahk
+mwm.Do("center-window")
+```
+
+### Resize window
+
+Floats and resizes a specific window.  
+Possible values for `value` are:
+- `"maximize"`
+- `"fullscreen"`
+- numeric delta
+
+If `hwnd` is not specified, it defaults to `WinExist("A")`.
+
+```ahk
+mwm.Do("resize-window", { value: -10 })
+```
+
+### Cycle layout
+
+Cycles between a list of layouts.
+
+```ahk
+mwm.Do("cycle-layout", { value: [tall, wide, fullscreen, floating] })
+```
