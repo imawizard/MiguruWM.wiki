@@ -58,6 +58,7 @@ Possible values for `target` are:
 - `"next"`
 - `"previous"`
 - `"master"`
+- `"master-or-mru"`
 
 ```ahk
 mwm.Do("focus-window", { target: "next" })
@@ -70,6 +71,7 @@ Possible values for `with` are:
 - `"next"`
 - `"previous"`
 - `"master"`
+- `"master-or-mru"`
 
 If `hwnd` is not specified, it defaults to `WinExist("A")`.
 
@@ -93,7 +95,7 @@ mwm.Do("float-window", { value: "toggle" })
 
 ### Center window
 
-Floats and centers a specific window.
+Centers a specific window if it's floating.
 
 If `hwnd` is not specified, it defaults to `WinExist("A")`.
 
@@ -103,7 +105,7 @@ mwm.Do("center-window")
 
 ### Resize window
 
-Floats and resizes a specific window.  
+Resizes a specific window if it's floating.  
 Possible values for `value` are:
 - `"maximize"`
 - `"fullscreen"`
