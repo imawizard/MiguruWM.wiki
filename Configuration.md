@@ -1,7 +1,7 @@
 ```ahk
 ;; Default configuration
 opts := {
-    layout: "tall",
+    layout: "",
     masterSize: 0.5,
     masterCount: 1,
     padding: {
@@ -12,9 +12,9 @@ opts := {
     },
     spacing: 0,
 
-    tilingMinWidth: 0,
-    tilingMinHeight: 0,
-    tilingInsertion: "before-mru",
+    tilingMinWidth: 500,
+    tilingMinHeight: 500,
+    tilingInsertion: "last",
 
     floatingAlwaysOnTop: false,
 
@@ -24,27 +24,19 @@ opts := {
     followWindowToWorkspace: false,
     followWindowToMonitor: false,
 
-    focusWorkspaceByWindow: false,
-
-    showPopup: (text, opts) =>,
-
-    focusIndicator: {
-        Show: (*) =>,
-        Hide: (*) =>,
-        Unmanaged: (*) =>,
-        SetMonitorList: (*) =>,
-        HideWhenPositioning: false,
-        ShowOnFocusRequest: false,
-        UpdateOnRetile: false,
-    },
+    focusWorkspaceByWindow: true,
 
     delays: {
         retryManage: 100,
-        windowHidden: 400,
-        onDisplayChange: 1000,
-        sendMonitorRetile: 100,
         retile2ndTime: 200,
+        windowHidden: 200,
+        sendMonitorRetile: 100,
+        pinnedWindowFocused: 100,
+        onDisplayChange: 1000,
     },
+
+    showPopup: (text, opts) =>,
+    focusIndicator: "",
 }
 mwm := MiguruWM(opts)
 
@@ -54,7 +46,6 @@ mwm := MiguruWM()
 ;; Overwrite only one option.
 mwm := MiguruWM({ layout: "floating" })
 ```
-
 
 ### tilingMinWidth / tilingMinHeight
 
@@ -96,9 +87,6 @@ If true, calling `mwm.Do("send-to-monitor", ...)` focuses the monitor the window
 
 If false, `mwm.Do("focus-workspace", ...)` just calls VD.FocusDesktop() making Windows decide which window will receive focus after switching (however, this is still different to using the trackpad). If true, `mwm.Do("focus-workspace", ...)` will result in something like `WinActivate(workspace.ActiveWindow)` which focuses the workspace's last active window according to Miguru (sometimes still buggy).
 
-### showPopup
-
-Callback that gets called to show popup messages. `opts.activeMonitor` is the index of the current monitor (from left to right).
 
 ### Delays
 
@@ -107,21 +95,30 @@ Adjust the delay to wait for certain actions. Higher values give more precise wi
 |field|meaning|
 |-----|-------|
 |`retryManage`|Specify the delay to try picking up new windows again if the some apparently racy winapi/com functions failed the first time.|
-|`windowHidden`|Specify the delay to wait before handling a window's hide-event as a close. Smaller values make retiling snappier when a window disappears. However, it increases the possibility of falsely recognizing the hide-event when switching virtual desktops as a close which would result in windows being seen as new when switching back to that virtual desktop, repositioning the windows again and possibly differently.|
-|`onDisplayChange`|Specify the delay to wait before windows are retiled when dis-/ connecting monitors. Again, a smaller values result in snappier behaviour, but since it takes some time for message propagation and windows to react to the display-change it could result in incorrect window sizing and positioning.|
-|`sendMonitorRetile`|Specify the delay to wait before retiling a window's new monitor a second time. Because when sending a window to another monitor, the first shown-event is apparently that early that other winapi functions for sizing and positioning don't yet work correctly when dpi changes are involved.|
 |`retile2ndTime`|When adding new windows or changing the layout, the specific workspace is retiled twice to cope with positions that are still off after the first retile. This is the delay before doing it a second time.|
+|`windowHidden`|Specify the delay to wait before handling a window's hide-event as a close. Smaller values make retiling snappier when a window disappears. However, it increases the possibility of falsely recognizing the hide-event when switching virtual desktops as a close which would result in windows being seen as new when switching back to that virtual desktop, repositioning the windows again and possibly differently.|
+|`sendMonitorRetile`|Specify the delay to wait before retiling a window's new monitor a second time. Because when sending a window to another monitor, the first shown-event is apparently that early that other winapi functions for sizing and positioning don't yet work correctly when dpi changes are involved.|
+|`pinnedWindowFocused`|....|
+|`onDisplayChange`|Specify the delay to wait before windows are retiled when dis-/ connecting monitors. Again, a smaller values result in snappier behaviour, but since it takes some time for message propagation and windows to react to the display-change it could result in incorrect window sizing and positioning.|
 
-### AHK Groups
+### showPopup
+
+Callback that gets called to show popup messages. `opts.activeMonitor` is the index of the current monitor (from left to right).
+
+### focusIndicator
+
+See [FocusIndicator](FocusIndicator).
+
+## AHK Groups
 
 There are three ahk window-groups:
 
 ```ahk
-GroupAdd("MIGURU_AUTOFLOAT", criteria)
-GroupAdd("MIGURU_IGNORE", criteria)
 GroupAdd("MIGURU_DECOLESS", criteria)
+GroupAdd("MIGURU_IGNORE", criteria)
+GroupAdd("MIGURU_AUTOFLOAT", criteria)
 ```
 
-1. Float all new windows that match the criteria of an entry. Floating windows won't get positioned or resized automatically like tiled windows. Also when iterating through the windows with `mwm.Do("focus-window", ...)`, they come after the tiled ones.
-2. New windows that match an entry won't be picked up. So they are neither moved/resized nor focused with `mwm.Do("focus-window", ...)`.
-3. Explicitly handle windows that have no title bar like e.g. alacritty or qutebrowser and would get ignored otherwise.
+1. Explicitly handle and tile windows that have no title bar like e.g. alacritty or qutebrowser and would get ignored otherwise.
+2. New windows that match an entry won't be picked up but ignored. So they are neither moved/resized nor focused with `mwm.Do("focus-window", ...)`.
+1. Float all new windows that match an entry. Floating windows won't get positioned or resized automatically like tiled windows. However, they can be set to be always on top with `floatingAlwaysOnTop` and they come after the tiled ones when iterating through the windows with `mwm.Do("focus-window", ...)`.
