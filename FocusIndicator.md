@@ -11,6 +11,8 @@ mwm := MiguruWM({
 })
 ```
 
+If `inlay` is false, the border is placed around the focused window, otherwise it's placed above it. "alwaysOnTop" places it above it as well, but also makes the border to stay on top.  
+
 ![FocusIndicator](https://github.com/imawizard/MiguruWM/assets/1701648/1cfd0bbe-44b2-4bad-abf7-8ca6217b87e6)
 
 ### HazeOver
@@ -20,7 +22,7 @@ mwm := MiguruWM({
     focusIndicator: HazeOver({
         ;; Default options:
         color: "0x080808",
-        transparency: "55",
+        transparency: 55,
     }),
 })
 ```
