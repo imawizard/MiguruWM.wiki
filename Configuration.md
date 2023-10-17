@@ -85,8 +85,9 @@ If true, calling `mwm.Do("send-to-monitor", ...)` focuses the monitor the window
 
 ### focusWorkspaceByWindow
 
-If false, `mwm.Do("focus-workspace", ...)` just calls VD.FocusDesktop() making Windows decide which window will receive focus after switching (however, this is still different to using the trackpad). If true, `mwm.Do("focus-workspace", ...)` will result in something like `WinActivate(workspace.ActiveWindow)` which focuses the workspace's last active window according to Miguru (sometimes still buggy).
-
+`mwm.Do("focus-workspace")` works differently depending on its value:
+- If false, VD.FocusDesktop() is used. This will focus the taskbar (to prevent the taskbar icons from flashing) and press Alt-Escape (built-in to Windows for focussing the last active window), so Windows decides which window will receive focus after switching (this is still different to using the trackpad, though), based on the z-order and respecting the virtual desktop's active monitor.
+- If true, something like `WinActivate(target-workspace.ActiveWindow)` is used. This will focus the workspace's last active window for the workspace's last active monitor that Miguru tracked, fixing both problems mentioned in #10. However, this might still be buggy: e.g. nothing happens if Miguru tracked incorrecly and uses a window for switching that is already active (also see #19).
 
 ### Delays
 
