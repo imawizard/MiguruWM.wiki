@@ -10,5 +10,6 @@
   - [mwm.Set](Miguru.Set)
   - [mwm.Get](Miguru.Get)
   - [mwm.VD](VirtualDesktop-API)
+  - [Utility Funcs](Utility-Functions)
 - [Troubleshooting](Troubleshooting)
 - [Credits](Credits)
