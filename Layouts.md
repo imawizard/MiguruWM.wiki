@@ -78,5 +78,47 @@ rows := RowLayout({
 
 Shows all windows as rows, one below the other, equivalent to `TallLayout` with zero windows in the master pane.  
 
+### Three-Columns
+
+```ahk
+threecolumn := ThreeColumnLayout({
+    ;; Default options:
+    displayName: "Three-Columns",
+    positioning: ["mid", "left", "right"],
+    masterSizeFactor: 1.0,
+    masterCountMax: -1,
+    showEmptyTertiary: true,
 })
 ```
+
+The secondary windows are split in half, resulting in three groups. `positioning` specifies where to place each group in the order: master, first half of secondary windows, second half.  
+`masterSizeFactor` changes the size of the master pane through `usableWidth * workspace.masterSize * layout.masterSizeFactor`  
+`masterCountMax` is the same as with `TallLayout`.  
+`showEmptyTertiary` keeps the space for the possibly empty tertiary pane, otherwise the secondary pane gets stretched if there are no tertiary windows.  
+
+### Two-Panes
+
+```ahk
+twopane := TwoPaneLayout({
+    ;; Default options:
+    displayName: "Two-Panes",
+    flipped: false,
+})
+```
+
+`TwoPaneLayout` always shows one window in the master pane and the rest overlapped in the secondary pane.  
+`flipped` places the master window to the right instead of the left.  
+
+### Spiral
+
+```ahk
+spiral := SpiralLayout({
+    ;; Default options:
+    displayName: "Spiral",
+    masterCountMax: -1,
+    ratio: 1.0,
+})
+```
+
+`masterCountMax` is the same as with `TallLayout`.  
+`ratio` specifies the factor for sizing subsequent windows. Possible values are e.g. 1.0 or 1.618 (golden ratio).  
