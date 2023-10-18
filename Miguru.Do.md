@@ -17,7 +17,7 @@ mwm.Do("focus-workspace", { workspace: { anchor: "first", offset: 0 } })
 
 ### Send to workspace
 
-Moves the active window to another workspace.
+Moves the active window to another workspace. Uses `VD.SendWindowToDesktop` and thus works on managed and unmanaged windows.
 If `follow` is false, then workspace is not switched (`opts.followWindowToWorkspace` is used if omitted).
 
 ```ahk
@@ -44,7 +44,7 @@ mwm.Do("focus-monitor", { monitor: { anchor: "first", offset: 0 } })
 
 ### Send to monitor
 
-Moves the active window to another monitor's workspace.
+Moves the active window to another monitor's workspace. Only works if the window is tiled or floating, not if it's unmanaged.
 If `follow` is false, then the focus is kept on the currently active monitor (`opts.followWindowToMonitor` is used if omitted).
 
 ```ahk
@@ -95,7 +95,7 @@ mwm.Do("float-window", { value: "toggle" })
 
 ### Center window
 
-Centers a specific window if it's floating.
+Centers a specific window if it's floating. Works on managed or unmanaged windows.
 
 If `hwnd` is not specified, it defaults to `WinExist("A")`.
 
@@ -105,7 +105,7 @@ mwm.Do("center-window")
 
 ### Resize window
 
-Resizes a specific window if it's floating.  
+Resizes a specific window if it's floating. Works on managed or unmanaged windows.  
 Possible values for `value` are:
 - `"maximize"`
 - `"fullscreen"`
