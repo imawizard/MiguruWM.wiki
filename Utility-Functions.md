@@ -1,4 +1,4 @@
-See [utils.ahk](https://github.com/imawizard/MiguruWM/blob/ahk-v2/lib/utils.ahk).
+See [utils.ahk](https://github.com/imawizard/MiguruWM/blob/ahk-v2/lib/miguru/utils.ahk).
 
 ## General
 
