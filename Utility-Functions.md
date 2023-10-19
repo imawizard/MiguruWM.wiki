@@ -3,14 +3,15 @@ See [utils.ahk](https://github.com/imawizard/MiguruWM/blob/ahk-v2/lib/miguru/uti
 ## General
 
 ```ahk
-Stringify(self, visited := Map())
-StringifySL(self)
+Stringify(v) ; Get an object's string representation for debugging purposes.
+StringifySL(v) ; Same as above but without newlines.
 
 ObjClone(v)
-ObjMerge(v*)
+ObjMerge(v*) ; Combine objects' properties, precedence is left-to-right.
 
-qsort(arr, fn := "asc")
+qsort(arr, "asc" | "desc" | (a, b) => ...) ; Wrapper for C's qsort.
 
+;; Logging
 trace(fmt, args*)
 info(fmt, args*)
 debug(fmt, args*)
