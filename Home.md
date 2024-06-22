@@ -24,11 +24,16 @@ Welcome to the MiguruWM wiki!
 
 ### Non-automatically tiling WMs and similiar tools for Windows
 
-- [FancyZones](https://docs.microsoft.com/en-us/windows/powertoys/fancyzones)
 - [GridMove](https://github.com/jgpaiva/GridMove)
 - [grout](https://github.com/tarkah/grout)
+- [PowerToy's FancyZones](https://docs.microsoft.com/en-us/windows/powertoys/fancyzones)
 - [RectangleWin](https://github.com/ahmetb/RectangleWin)
 - [Stack](https://github.com/StackWM/Stack)
 - [VirtualSpace](https://github.com/newlooper/VirtualSpace)
 - [win-vind](https://github.com/pit-ray/win-vind)
 - [WindowGrid](http://windowgrid.net)
+
+### Other relevant topics
+
+- [Feature-Request for Virtual Desktops on per-monitor basis](https://github.com/microsoft/PowerToys/issues/58)
+- [Feature-Request for HazeOver in PowerToys](https://github.com/microsoft/PowerToys/issues/13035)
