@@ -6,11 +6,12 @@ Welcome to the MiguruWM wiki!
 |----|:------:|:-------------------:|:-----------------:|
 | [dwm-win32](https://github.com/prabirshrestha/dwm-win32) | C | no | yes |
 | [FancyWM](https://github.com/FancyWM/fancywm) | C# | yes | yes |
-| [GlazeWM](https://github.com/lars-berger/GlazeWM) | C# | [no](https://github.com/glazerdesktop/GlazeWM/issues/169) | yes |
+| [GlazeWM](https://github.com/glzr-io/glazewm) | C# | [no](https://github.com/glzr-io/glazewm/issues/169) | yes |
 | [HashTWM](https://github.com/ZaneA/HashTWM) | C | no | yes |
 | [JigsawWM](https://github.com/klesh/JigsawWM) | Python | yes | yes |
 | [komorebi](https://github.com/LGUG2Z/komorebi) | Rust | [no](https://github.com/LGUG2Z/komorebi/issues/505) | yes |
-| [PyleWM](https://github.com/GGLucas/PyleWM) | Python | no | yes |
+| [PyleWM](https://github.com/Lucas7211/PyleWM) | Python | no | yes |
+| [Whim](https://github.com/dalyIsaac/Whim) | C# | no | yes |
 | [Workspacer](https://github.com/workspacer/workspacer) | C# | [no](https://github.com/workspacer/workspacer/issues/219) | yes |
 | [Amethyst Windows](https://github.com/glsorre/amethystwindows) | C# | yes | no |
 | [b3](https://github.com/ritschmaster/b3) | C | no | no |
