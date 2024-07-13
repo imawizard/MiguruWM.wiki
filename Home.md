@@ -1,5 +1,7 @@
 Welcome to the MiguruWM wiki!
 
+Check out the sidebar on the right for pages like [Installation](Installation), [Hotkeys](Hotkeys), [Configuration](Configuration) etc.
+
 ### Other tiling WMs for Windows
 
 |Name|Language|Uses virtual desktops|Actively maintained|
