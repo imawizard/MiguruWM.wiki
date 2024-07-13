@@ -1,11 +1,12 @@
-**Miguru** is more of an AutoHotkey library (which lies in **lib/*** or is embedded in **mwm.exe**) and a default hotkey handler **mwm.ahk**.
+**Miguru** is an AutoHotkey library (which lies in [lib/*](https://github.com/imawizard/MiguruWM/tree/ahk-v2/lib) or is embedded in **mwm.exe**) and comes with a default hotkey handler in [mwm.ahk](https://github.com/imawizard/MiguruWM/blob/ahk-v2/mwm.ahk).
 
 ### Standalone version (embedded with Ahk2Exe)
 
-1. Download the artifact from the latest [workflow-run](https://github.com/imawizard/MiguruWM/actions/workflows/bundle-exe.yml)
-2. Extract the zip and run `mwm.exe`
+1. Check out [Releases](https://github.com/imawizard/MiguruWM/releases)
+2. Download and extract a release's zip
+3. Run `mwm.exe`
 
-When updating, download the newest artifact and replace **mwm.exe**, but keep your **mwm.ahk** if you have modified it.
+When updating, replace **mwm.exe** with the newest version, but keep your **mwm.ahk** if you have modified it.
 
 ### Cloning the repository
 
