@@ -1,5 +1,5 @@
 The default hotkeys in **mwm.ahk** are the same as in [Getting started with xmonad](https://xmonad.org/tour.html).  
-The hotkeys I use can be found [here](https://github.com/imawizard/Amalgamation.keylayout/blob/master/windows/mwm.ahk) (for help on how to adjust the hotkeys, see [the ahk docs](https://www.autohotkey.com/docs/v2/Hotkeys.htm)).
+The hotkeys I use can be found [here](https://github.com/imawizard/Amalgamation.keylayout/blob/master/windows/mwm.ahk) (for help on how to set up hotkeys with AutoHotkey, [see its docs](https://www.autohotkey.com/docs/v2/Hotkeys.htm)).
 
 #### General
 
@@ -54,3 +54,11 @@ Hotkey|Description
 `Alt-l`|Expand master pane
 `Alt-,`|More master windows
 `Alt-.`|Fewer master windows
+
+#### Additional
+
+Hotkey|Description
+--|--
+`Alt-F1`|Toggle console to show logs
+`Alt-F2`|Log the current workspace's state
+`Alt-F3`|Log information about plugged-in monitors
