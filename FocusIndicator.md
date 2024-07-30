@@ -1,4 +1,4 @@
-### FocusIndicator
+## FocusIndicator
 
 ```ahk
 mwm := MiguruWM({
@@ -15,7 +15,7 @@ If `inlay` is false, the border is placed around the focused window, otherwise i
 
 ![FocusIndicator](https://github.com/imawizard/MiguruWM/assets/1701648/1cfd0bbe-44b2-4bad-abf7-8ca6217b87e6)
 
-### HazeOver
+## HazeOver
 
 ```ahk
 mwm := MiguruWM({

@@ -1,4 +1,4 @@
-### Tall
+## Tall
 
 ```ahk
 tall := TallLayout({
@@ -15,7 +15,7 @@ The default layout. Separate the master windows from the secondary ones and plac
 
 ![tall](https://user-images.githubusercontent.com/1701648/232513829-b797d47c-7d80-4b92-8af2-e840bd3ddeec.png)
 
-### Wide
+## Wide
 
 ```ahk
 wide := WideLayout({
@@ -32,7 +32,7 @@ Like `TallLayout`, but place the windows in either group side-by-side.
 ![wide](https://user-images.githubusercontent.com/1701648/232513875-ab26de30-f597-48ee-9ae1-eaf2dbeff23e.png)
 
 
-### Fullscreen
+## Fullscreen
 
 ```ahk
 fullscreen := FullscreenLayout({
@@ -45,7 +45,7 @@ fullscreen := FullscreenLayout({
 Show only the active window, on top of all others.  
 If `nativeMaximize` is false the active window is resized to occupy the monitor's work area, otherwise the window is not resized but maximized.  
 
-### Floating
+## Floating
 
 ```ahk
 floating := FloatingLayout({
@@ -54,7 +54,7 @@ floating := FloatingLayout({
 })
 ```
 
-### Columns
+## Columns
 
 ```ahk
 columns := ColumnLayout({
@@ -67,7 +67,7 @@ Shows all windows side-by-side, equivalent to `WideLayout` with zero windows in 
 
 ![wide-4](https://user-images.githubusercontent.com/1701648/232513891-0972dd3f-0dd2-43a2-bbdd-c2f83f8d8626.png)
 
-### Rows
+## Rows
 
 ```ahk
 rows := RowLayout({
@@ -78,7 +78,7 @@ rows := RowLayout({
 
 Shows all windows as rows, one below the other, equivalent to `TallLayout` with zero windows in the master pane.  
 
-### Three-Columns
+## Three-Columns
 
 ```ahk
 threecolumn := ThreeColumnLayout({
@@ -96,7 +96,7 @@ The secondary windows are split in half, resulting in three groups. `positioning
 `masterCountMax` is the same as with `TallLayout`.  
 `showEmptyTertiary` keeps the space for the possibly empty tertiary pane, otherwise the secondary pane gets stretched if there are no tertiary windows.  
 
-### Two-Panes
+## Two-Panes
 
 ```ahk
 twopane := TwoPaneLayout({
@@ -109,7 +109,7 @@ twopane := TwoPaneLayout({
 `TwoPaneLayout` always shows one window in the master pane and the rest overlapped in the secondary pane.  
 `flipped` places the master window to the right instead of the left.  
 
-### Spiral
+## Spiral
 
 ```ahk
 spiral := SpiralLayout({
