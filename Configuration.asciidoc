@@ -37,7 +37,7 @@ mwm := MiguruWM({
     bottom: 0,
 }
 ----
-|
+| Specifies the spacing to the monitor edges.
 
 | spacing
 | 0
