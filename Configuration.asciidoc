@@ -60,6 +60,15 @@ mwm := MiguruWM({
   * *before-mru*: it will be inserted before the active window
   * *after-mru*: it will be inserted after the active window
 
+| focusAfterClose ^v0.2.0^
+| "previous"
+| Specifies .... Possible values are:
+
+  * *first*:
+  * *last*:
+  * *previous*:
+  * *last*:
+
 | floatingAlwaysOnTop
 | false
 | If true, floating windows are set to be always on top.

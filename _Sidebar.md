@@ -5,6 +5,7 @@
   - [Hotkeys](Hotkeys)
   - [Layouts](Layouts)
   - [Focus Indicator](FocusIndicator)
+  - [Workspace Indicator](WorkspaceIndicator)
 - **API**
   - [mwm.Do](Miguru.Do)
   - [mwm.Set](Miguru.Set)
